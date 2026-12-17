@@ -7,10 +7,9 @@
 Reference implementation and empirical validation for the four-layer
 **Data-Centric Trust Pipeline**, introduced in:
 
-> Cavalcanti Pereira, C. D. (2026). *A Data-Centric Trust Pipeline: An
-> Empirical Framework for Trustworthy AI in Sensitive Domains.*
-> Under revision at *AI and Ethics* (Springer Nature) — round-1 major
-> revision response submitted.
+> Cavalcanti Pereira, C. D. (2026). A data-centric trust pipeline: an
+> empirical framework for trustworthy AI in sensitive domains.
+> *AI and Ethics*, 6, 383. https://doi.org/10.1007/s43681-026-01247-4
 
 The pipeline operationalizes four interdependent governance layers —
 Integrity, Fairness, Synthesis, and Provenance — coupled through three
@@ -18,15 +17,17 @@ specified inter-layer conflict-resolution protocols. It treats synthetic
 data as a governed layer with structured P1–P4 validation, and records
 decision-level provenance (why and by whom) rather than only technical
 lineage. The framework is evaluated on the Adult Census Income and
-ProPublica COMPAS benchmarks across 32 dataset–generator–seed
-configurations covering 26 independent pipeline executions.
+ProPublica COMPAS benchmarks across 38 dataset–generator–seed
+configurations covering 32 independent pipeline executions.
 
 ## Status
 
-The article was originally adapted from a *Patterns* (Cell Press)
-submission and is currently under revision at *AI and Ethics* following
-a major-revision invitation. Round-1 reviewer responses and the revised
-manuscript are in [`revision_round_1/`](./revision_round_1/).
+The article was published in *AI and Ethics* (vol. 6, article 383,
+2026; https://doi.org/10.1007/s43681-026-01247-4). The manuscript in
+this repository (`main_aie.tex`, `main_aie.pdf`) is the author's
+accepted manuscript with post-publication corrections applied; see
+[`CHANGELOG.md`](./CHANGELOG.md) (v1.2.0) for what changed. Round-1
+reviewer responses are in [`revision_round_1/`](./revision_round_1/).
 
 ## Repository structure
 
@@ -176,8 +177,9 @@ Rollback fired in 20/20 configurations. Detailed per-run logs are in
 | COMPAS  | CTGAN     | 100%         | 2/3      |
 | COMPAS  | TVAE      | 70%          | **0/3 (synthesis accepted)** |
 
-TVAE on COMPAS is the only configuration of the 32 where the
-conflict-resolution protocol *accepted* synthesis. The new §3.8 of the
+TVAE on COMPAS is the only configuration in which the
+conflict-resolution protocol *accepted* synthesis in every seed (CTGAN on
+COMPAS accepted it in one of three seeds). The new §3.8 of the
 manuscript discusses this case in detail.
 
 ### Classifier ablation (added in R1)
@@ -190,8 +192,7 @@ Raw data in `results/tables/classifier_ablation_raw.csv`.
 ## Citation
 
 If you use this code or the manuscript, please cite both. The article
-metadata (currently under revision at *AI and Ethics*) and the software
-metadata are in [`CITATION.cff`](./CITATION.cff). GitHub renders that
+metadata and the software metadata are in [`CITATION.cff`](./CITATION.cff). GitHub renders that
 file as a copy-to-clipboard citation widget in the sidebar.
 
 In plain BibTeX, for the software:
@@ -202,14 +203,24 @@ In plain BibTeX, for the software:
   title   = {Data-Centric Trust Pipeline: Reference Implementation},
   year    = {2026},
   url     = {https://github.com/cdiegocom/dctp},
-  version = {1.1.0},
+  version = {1.2.0},
   license = {MIT}
 }
 ```
 
-For the manuscript itself, please cite the eventual journal version
-once accepted. In the meantime, the working reference is the preprint
-inside this repository (`main_aie.pdf`).
+For the article itself, please cite the published version:
+
+```bibtex
+@article{CavalcantiPereira2026AIE,
+  author  = {Cavalcanti Pereira, Carlos Diego},
+  title   = {A data-centric trust pipeline: an empirical framework for trustworthy {AI} in sensitive domains},
+  journal = {AI and Ethics},
+  volume  = {6},
+  pages   = {383},
+  year    = {2026},
+  doi     = {10.1007/s43681-026-01247-4}
+}
+```
 
 ## License
 

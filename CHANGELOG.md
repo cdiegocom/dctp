@@ -5,6 +5,51 @@ All notable changes to this repository are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-17
+
+Post-publication corrections to the manuscript in this repository. The
+article was published in *AI and Ethics* 6, 383 (2026),
+https://doi.org/10.1007/s43681-026-01247-4. No code or experiment
+results changed.
+
+### Fixed — corrections also submitted to the journal
+
+- Reference 1 (Capasso 2025): author first name, journal, volume and
+  DOI corrected (*Big Data & Society* 12(4),
+  https://doi.org/10.1177/20539517251386053).
+- Reference 21: replaced with Zuluaga, Išgum & Bach Cuadra (2026),
+  *Current Opinion in Biomedical Engineering* 37, 100649 — the article
+  at the DOI originally given — and the three sentences describing it
+  (§1 and §4, "Comparison with related frameworks") revised to reflect
+  its content.
+- §1: a sentence citing references 6 and 14 revised to more accurately
+  reflect the cited source; the percentage it contained was removed.
+
+### Fixed — repository version only
+
+Counts in the text corrected against `results/tables/multi_seed_raw.csv`
+and `results/tables/multi_backend_raw.csv`. The qualitative findings are
+unchanged.
+
+- Empirical scope (abstract, §1, §3.8): "32 dataset-generator-seed
+  configurations covering 26 independent pipeline executions" →
+  38 configurations covering 32 executions (20 multi-seed + 12
+  CTGAN/TVAE; the 6 Gaussian Copula multi-generator configurations
+  reuse multi-seed runs).
+- §2.2, Fairness–Synthesis conflict: rollback in 11 of the 15
+  multi-generator configurations with at least one admitted batch
+  (previously "14 of 18").
+- §3.4, threshold sensitivity: at τ = 0.02, COMPAS race triggers in one
+  of ten seeds (previously zero); at τ = 0.05, Adult sex and COMPAS sex
+  each trigger in one of ten (previously zero).
+- §3.6: the seed-42 result is described as lying within the range of
+  the other seeds (previously "near the median"; for race it is among
+  the smallest regressions).
+- §3.8: of the 32 executions, seven end without a rollback — three
+  TVAE-COMPAS runs and one CTGAN-COMPAS run (seed 42) with synthesis
+  accepted, and three TVAE-Adult runs in which no batch passed P1
+  (previously "only the three TVAE-COMPAS runs").
+
 ## [1.1.0] — 2026-06-23
 
 Round-1 major revision response submitted to *AI and Ethics* (Springer

@@ -10,8 +10,10 @@ manuscript — edit `main_aie.tex` and recompile with `make paper`.
 Originally submitted as a *Patterns* (Cell Press) manuscript (May 2026),
 the article was adapted to *AI and Ethics* (Springer Nature) format and
 submitted in May 2026. A major-revision invitation was received in June
-2026 with detailed reports from two reviewers. The current state is the
-post-round-1 revision: the response document is in
+2026 with detailed reports from two reviewers. The article was published in
+*AI and Ethics* 6, 383 (2026), https://doi.org/10.1007/s43681-026-01247-4.
+Post-publication corrections are listed in `CHANGELOG.md` (v1.2.0). The
+round-1 revision materials remain for reference: the response document is in
 `revision_round_1/Response_to_Reviewers.pdf` and the visible diff of
 changes is in `revision_round_1/tracked_changes.pdf`.
 
@@ -111,8 +113,9 @@ Rollback fired in 20/20 (dataset, seed) configurations.
 | COMPAS  | TVAE            | race      | 7/10 (70%)   | +0.0389 ± 0.0191  | **0/3**  |
 | COMPAS  | TVAE            | sex       | 7/10 (70%)   | +0.0270 ± 0.0370  | **0/3**  |
 
-TVAE on COMPAS is the only configuration of the 32 where the
-conflict-resolution protocol accepted synthesis. §3.8 discusses this
+TVAE on COMPAS is the only configuration in which the
+conflict-resolution protocol accepted synthesis in every seed (CTGAN on
+COMPAS accepted it in one of three seeds). §3.8 discusses this
 case in detail.
 
 ### Classifier ablation (R1 addition)
@@ -131,7 +134,7 @@ Magnitudes shift but the qualitative pattern is unchanged.
 
 ## Total empirical scope
 
-- 32 dataset-generator-seed configurations covering 26 independent
+- 38 dataset-generator-seed configurations covering 32 independent
   pipeline executions: 20 multi-seed (Gaussian Copula at 10 seeds × 2
   datasets) + 12 multi-generator (CTGAN and TVAE at 3 seeds × 2
   datasets, with the 6 seed-overlapping Gaussian Copula runs reused
